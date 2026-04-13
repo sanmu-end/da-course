@@ -13,6 +13,7 @@ import Settings from './pages/Settings';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import KnowledgeFramework from './pages/KnowledgeFramework';
+import CourseSystem from './pages/CourseSystem';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -23,6 +24,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/knowledge-framework" element={<KnowledgeFramework />} />
+        <Route path="/course-system" element={<CourseSystem />} />
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:id" element={<CourseDetail />} />
         <Route path="/learning/:courseId/:lessonId" element={<Learning />} />

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Search, User, Book, Code, Trophy, UserPlus, LogIn, Layers } from 'lucide-react';
+import { Menu, X, Search, User, Book, Code, Trophy, UserPlus, LogIn, Layers, BookOpen } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,6 +20,10 @@ const Navbar = () => {
             <Link to="/knowledge-framework" className="hover:text-orange-300 transition-colors flex items-center gap-1">
               <Layers className="h-4 w-4" />
               知识框架
+            </Link>
+            <Link to="/course-system" className="hover:text-orange-300 transition-colors flex items-center gap-1">
+              <BookOpen className="h-4 w-4" />
+              课程体系
             </Link>
             <Link to="/courses" className="hover:text-orange-300 transition-colors">课程中心</Link>
             <Link to="/projects" className="hover:text-orange-300 transition-colors">实战项目</Link>
@@ -50,6 +54,10 @@ const Navbar = () => {
             <Link to="/knowledge-framework" className="hover:text-orange-300 transition-colors py-2 flex items-center gap-1">
               <Layers className="h-4 w-4" />
               知识框架
+            </Link>
+            <Link to="/course-system" className="hover:text-orange-300 transition-colors py-2 flex items-center gap-1">
+              <BookOpen className="h-4 w-4" />
+              课程体系
             </Link>
             <Link to="/courses" className="hover:text-orange-300 transition-colors py-2">课程中心</Link>
             <Link to="/projects" className="hover:text-orange-300 transition-colors py-2">实战项目</Link>
