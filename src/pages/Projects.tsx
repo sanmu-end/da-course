@@ -1,131 +1,144 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Code, Filter, ChevronDown, Star } from 'lucide-react';
+import { Code, ChevronRight, BarChart3, Brain, Database, FileSpreadsheet } from 'lucide-react';
 
 const Projects = () => {
-  const [difficulty, setDifficulty] = useState('全部');
-  const [category, setCategory] = useState('全部');
+  const [activeTab, setActiveTab] = useState('all');
 
   const projects = [
     {
-      id: 1,
-      title: '销售数据分析',
-      description: '分析销售数据，识别销售趋势和客户行为模式，提供业务决策建议。',
-      category: '商务分析',
+      id: 'project-1',
+      title: '数据清洗与预处理',
+      description: '学习如何处理缺失值、异常值，进行数据类型转换和字符串处理',
+      category: '基础',
       difficulty: '初级',
-      requiredSkills: ['Python', 'Pandas', 'Matplotlib'],
-      completedCount: 120,
-      duration: '1周'
+      icon: <FileSpreadsheet className="h-8 w-8" />
     },
     {
-      id: 2,
-      title: '客户细分分析',
-      description: '使用聚类算法对客户进行细分，制定针对性的营销策略。',
-      category: '机器学习',
+      id: 'project-2',
+      title: '数据可视化分析',
+      description: '使用Matplotlib和Seaborn创建各种图表，展示数据洞察',
+      category: '基础',
+      difficulty: '初级',
+      icon: <BarChart3 className="h-8 w-8" />
+    },
+    {
+      id: 'project-3',
+      title: '统计分析与假设检验',
+      description: '学习描述性统计、概率分布和假设检验方法',
+      category: '基础',
       difficulty: '中级',
-      requiredSkills: ['Python', 'Scikit-learn', 'Pandas'],
-      completedCount: 85,
-      duration: '2周'
+      icon: <Database className="h-8 w-8" />
     },
     {
-      id: 3,
-      title: '库存优化',
-      description: '分析库存数据，优化库存水平，减少库存成本。',
-      category: '商务分析',
+      id: 'project-4',
+      title: '线性回归模型',
+      description: '构建线性回归模型，进行预测和评估',
+      category: '进阶',
       difficulty: '中级',
-      requiredSkills: ['Python', 'Pandas', 'Excel'],
-      completedCount: 65,
-      duration: '1.5周'
+      icon: <Brain className="h-8 w-8" />
     },
     {
-      id: 4,
-      title: '市场预测',
-      description: '使用时间序列分析预测市场需求，帮助企业制定生产计划。',
-      category: '预测分析',
+      id: 'project-5',
+      title: '分类算法应用',
+      description: '使用决策树、随机森林和SVM进行分类任务',
+      category: '进阶',
+      difficulty: '中级',
+      icon: <Brain className="h-8 w-8" />
+    },
+    {
+      id: 'project-6',
+      title: '聚类分析',
+      description: '使用K-Means等算法进行数据聚类和模式发现',
+      category: '进阶',
       difficulty: '高级',
-      requiredSkills: ['Python', 'Statsmodels', 'Matplotlib'],
-      completedCount: 45,
-      duration: '2.5周'
+      icon: <Brain className="h-8 w-8" />
     },
     {
-      id: 5,
-      title: '社交媒体分析',
-      description: '分析社交媒体数据，了解品牌影响力和用户 sentiment。',
-      category: '文本分析',
-      difficulty: '中级',
-      requiredSkills: ['Python', 'NLTK', 'Pandas'],
-      completedCount: 70,
-      duration: '2周'
+      id: 'project-7',
+      title: '特征工程',
+      description: '学习如何创建、选择和转换特征，提升模型性能',
+      category: '进阶',
+      difficulty: '高级',
+      icon: <Code className="h-8 w-8" />
     },
     {
-      id: 6,
-      title: '财务报表分析',
-      description: '分析企业财务报表，评估企业财务状况和盈利能力。',
-      category: '财务分析',
-      difficulty: '初级',
-      requiredSkills: ['Python', 'Pandas', 'Excel'],
-      completedCount: 95,
-      duration: '1周'
+      id: 'project-8',
+      title: '时间序列分析',
+      description: '分析时间序列数据，进行趋势识别和预测',
+      category: '高级',
+      difficulty: '高级',
+      icon: <BarChart3 className="h-8 w-8" />
+    },
+    {
+      id: 'project-9',
+      title: '模型调优与评估',
+      description: '学习交叉验证、超参数调优和模型评估方法',
+      category: '高级',
+      difficulty: '高级',
+      icon: <Brain className="h-8 w-8" />
+    },
+    {
+      id: 'project-10',
+      title: '综合项目实战',
+      description: '结合多个技术，完成一个完整的数据分析项目',
+      category: '高级',
+      difficulty: '高级',
+      icon: <Code className="h-8 w-8" />
     }
   ];
 
-  const filteredProjects = projects.filter(project => {
-    return (
-      (difficulty === '全部' || project.difficulty === difficulty) &&
-      (category === '全部' || project.category === category)
-    );
-  });
-
-  const difficulties = ['全部', '初级', '中级', '高级'];
-  const categories = ['全部', '商务分析', '机器学习', '预测分析', '文本分析', '财务分析'];
+  const filteredProjects = activeTab === 'all' 
+    ? projects 
+    : projects.filter(project => project.category === activeTab);
 
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="container mx-auto px-4">
         <h1 className="text-3xl font-bold mb-8 text-blue-900">
-          实战项目
+          项目实战
         </h1>
 
-        {/* Filters */}
-        <div className="bg-white p-6 rounded-xl shadow-md mb-8">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1">
-              <label className="block text-gray-700 mb-2 font-medium">
-                项目分类
-              </label>
-              <select 
-                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-              >
-                {categories.map(cat => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
-            </div>
-            <div className="flex-1">
-              <label className="block text-gray-700 mb-2 font-medium">
-                难度等级
-              </label>
-              <select 
-                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                value={difficulty}
-                onChange={(e) => setDifficulty(e.target.value)}
-              >
-                {difficulties.map(diff => (
-                  <option key={diff} value={diff}>{diff}</option>
-                ))}
-              </select>
-            </div>
-          </div>
+        {/* 项目分类标签 */}
+        <div className="flex flex-wrap gap-2 mb-8">
+          <button
+            className={`px-4 py-2 rounded-full ${activeTab === 'all' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
+            onClick={() => setActiveTab('all')}
+          >
+            全部项目
+          </button>
+          <button
+            className={`px-4 py-2 rounded-full ${activeTab === '基础' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
+            onClick={() => setActiveTab('基础')}
+          >
+            基础项目
+          </button>
+          <button
+            className={`px-4 py-2 rounded-full ${activeTab === '进阶' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
+            onClick={() => setActiveTab('进阶')}
+          >
+            进阶项目
+          </button>
+          <button
+            className={`px-4 py-2 rounded-full ${activeTab === '高级' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
+            onClick={() => setActiveTab('高级')}
+          >
+            高级项目
+          </button>
         </div>
 
-        {/* Project List */}
+        {/* 项目列表 */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map(project => (
-            <div key={project.id} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="h-48 bg-blue-200 flex items-center justify-center">
-                <Code className="h-16 w-16 text-blue-700" />
+            <Link 
+              key={project.id} 
+              to={`/projects/${project.id}`}
+              className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
+            >
+              <div className="h-48 bg-blue-100 flex items-center justify-center">
+                <div className="text-blue-700">
+                  {project.icon}
+                </div>
               </div>
               <div className="p-6">
                 <div className="flex justify-between items-start mb-2">
@@ -142,34 +155,14 @@ const Projects = () => {
                 <p className="text-gray-600 mb-4">
                   {project.description}
                 </p>
-                <div className="mb-4">
-                  <h4 className="text-sm font-medium text-gray-700 mb-2">
-                    所需技能：
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {project.requiredSkills.map((skill, index) => (
-                      <span key={index} className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+                <div className="flex justify-end">
+                  <button className="flex items-center gap-1 text-blue-700 hover:text-blue-900 font-medium">
+                    开始学习
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
                 </div>
-                <div className="flex justify-between items-center mb-4">
-                  <div className="text-gray-500 text-sm">
-                    预计时长：{project.duration}
-                  </div>
-                  <div className="text-gray-500 text-sm">
-                    {project.completedCount} 人已完成
-                  </div>
-                </div>
-                <Link 
-                  to={`/projects/${project.id}`} 
-                  className="block w-full bg-blue-700 hover:bg-blue-800 text-white font-medium px-4 py-2 rounded-lg transition-colors text-center"
-                >
-                  查看详情
-                </Link>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

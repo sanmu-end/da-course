@@ -1,0 +1,17 @@
+# Cloudflare Workers 配置文件
+name = "ai-proxy"
+main = "workers/ai-proxy.ts"
+compatibility_date = "2024-01-01"
+
+# 环境变量（需要在Cloudflare控制台中配置）
+[vars]
+# 这些变量需要在Cloudflare Workers控制台中设置
+# CLOUDFLARE_ACCOUNT_ID = "your-account-id"
+# AI_GATEWAY_NAME = "your-gateway-name"
+# AI_API_KEY = "your-api-key"
+
+# KV命名空间配置
+[[kv_namespaces]]
+binding = "PROJECT_DATA"
+id = "" # 部署后在Cloudflare控制台中获取
+preview_id = "" # 部署后在Cloudflare控制台中获取
