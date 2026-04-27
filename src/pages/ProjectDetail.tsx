@@ -44,7 +44,7 @@ const ProjectDetail = () => {
     setLoading(true);
     setError('');
     try {
-      const result = await runPythonCode(code);
+      const result = await runPythonCode(code, currentProject.csvData);
       if (result.success) {
         setOutput(result.result || '代码执行成功');
       } else {
