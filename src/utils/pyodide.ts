@@ -7,7 +7,7 @@ let pyodide: any = null;
 export async function initPyodide() {
   if (pyodide) return pyodide;
   pyodide = await loadPyodide({
-    indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/'
+    indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'
   });
   // 预装核心库
   await pyodide.loadPackage([
@@ -26,9 +26,33 @@ export async function initPyodide() {
 export async function runPythonCode(code: string) {
   const py = await initPyodide();
   try {
-    const result = await py.runPythonAsync(code);
-    return { success: true, result };
+    // 捕获标准输出
+    py.runPython(`
+      import sys
+      from io import StringIO
+      _old_stdout = sys.stdout
+      _buffer = StringIO()
+      sys.stdout = _buffer
+    `);
+    
+    // 执行用户代码
+    await py.runPythonAsync(code);
+    
+    // 获取输出并恢复标准输出
+    py.runPython(`
+      _output = _buffer.getvalue()
+      sys.stdout = _old_stdout
+    `);
+    
+    const output = py.globals.get('_output');
+    return { success: true, result: output };
   } catch (error: any) {
+    // 恢复标准输出
+    try {
+      py.runPython(`
+        sys.stdout = _old_stdout
+      `);
+    } catch {}
     return { success: false, error: error.message };
   }
 }
